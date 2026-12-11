@@ -33,3 +33,16 @@ python -m unittest test_shannon.py
 One distribution, in bits. No cross entropy against a second distribution and no running entropy over a stream. Both are unchecked in `ROADMAP.md`. Standard library only.
 
 MIT.
+## Arguments
+
+```
+python shannon.py 0.5 0.5
+```
+
+```
+1.0
+```
+
+No arguments still prints both examples above.
+
+`cross_entropy(p, q)` is `-sum(p * log2(q))` in bits. Two fair coins score `1.0`. `q` has to be strictly positive.

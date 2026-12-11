@@ -13,5 +13,8 @@ class T(unittest.TestCase):
             m.shannon([0.2, 0.2])
 
 
+    def test_cross(self):
+        self.assertAlmostEqual(m.cross_entropy([0.5, 0.5], [0.5, 0.5]), 1.0)
+
 if __name__ == "__main__":
     unittest.main()

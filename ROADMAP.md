@@ -8,7 +8,7 @@ Prepared before the code. v1 boxes are checked only after the tests pass.
 - [x] `python -m unittest test_shannon.py` passes
 
 ## Later
-- [ ] Cross entropy against a second distribution
+- [x] Cross entropy against a second distribution
 - [ ] Entropy of a sampled stream
 
 ## Not in this repository
