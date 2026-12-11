@@ -1,33 +1,35 @@
 # shannon
 
-A distribution's uncertainty is easy to mis-scale. shannon returns Shannon entropy in bits.
+Shannon entropy in bits. `H = -sum(p * log2(p))`, skipping bins where `p` is 0.
 
-Field: Mathematics.
+```python
+import shannon
 
-## Run
-
+shannon.shannon([0.5, 0.5])  # 1.0
+shannon.shannon([1.0, 0.0])  # 0.0
 ```
-python shannon.py
-```
 
-## Output from this machine
+`python shannon.py` prints:
 
 ```
 1.0
 -0.0
 ```
 
-## Test
+The second line is `-0.0` because the certain bin is skipped and the float sign comes from the leading minus on an empty sum. The test checks it with `assertAlmostEqual` against `0.0`.
+
+## What it does
+
+A fair coin is 1 bit. A certain outcome is 0. The input has to be a distribution: no negative bin, and the values must sum to 1 within `1e-9`. `[0.2, 0.2]` fails that check.
+
+## Run the tests
 
 ```
 python -m unittest test_shannon.py
 ```
 
-Those tests passed before this commit.
-
 ## Limits
 
-- Standard library only.
-- No model weights and no network calls.
-- Later items in ROADMAP.md are not implemented.
+One distribution, in bits. No cross entropy against a second distribution and no running entropy over a stream. Both are unchecked in `ROADMAP.md`. Standard library only.
 
+MIT.
